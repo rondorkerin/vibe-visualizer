@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Visuals</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="main-canvas"></canvas>
+
+  <!-- Top Bar -->
+  <div id="top-bar">
+    <button id="audio-btn">Audio Source</button>
+    <span id="audio-status">No audio</span>
+    <span id="bpm-display">-- BPM</span>
+    <div class="spacer"></div>
+    <span id="prompt-hint">Press <kbd>Cmd+K</kbd> to generate</span>
+    <button id="library-btn">Library</button>
+  </div>
+
+  <!-- Prompt Overlay -->
+  <div id="prompt-overlay">
+    <div id="prompt-box">
+      <input id="prompt-input" type="text" placeholder="Describe a vibe... (e.g. melting neon fractals pulsing with bass)" autocomplete="off">
+      <div id="prompt-status"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Dock -->
+  <div id="bottom-dock">
+    <div id="layer-stack"></div>
+    <button id="add-layer-btn">+</button>
+  </div>
+
+  <!-- Right Panel - Knobs -->
+  <div id="right-panel">
+    <div id="knobs-title">Parameters</div>
+    <div id="knobs-container"></div>
+  </div>
+
+  <!-- Library Panel -->
+  <div id="library-panel">
+    <div id="library-title">Visual Library</div>
+    <input id="library-search" type="text" placeholder="Search visuals...">
+    <div id="library-list"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
