@@ -4,10 +4,11 @@
   "description": "Audio-reactive visual engine powered by Claude",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.39.0",
+    "dotenv": "^16.4.0",
     "express": "^4.21.0"
   }
 }

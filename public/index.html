@@ -46,6 +46,42 @@
     <div id="library-list"></div>
   </div>
 
+  <!-- Command Menu -->
+  <div id="cmd-overlay">
+    <div id="cmd-box">
+      <input id="cmd-search" type="text" placeholder="Type a command..." autocomplete="off">
+      <div id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="context-menu">
+    <div class="ctx-item" id="ctx-remix">Remix (new from prompt)</div>
+    <div class="ctx-item" id="ctx-duplicate">Duplicate</div>
+    <div class="ctx-item" id="ctx-rename">Rename</div>
+    <div class="ctx-item" id="ctx-toggle">Toggle Visibility</div>
+    <div class="ctx-item ctx-danger" id="ctx-remove">Remove</div>
+  </div>
+
+  <!-- Remix Dialog -->
+  <div id="remix-overlay">
+    <div id="remix-box">
+      <div class="remix-field">
+        <label>Name</label>
+        <input id="remix-name" type="text" autocomplete="off">
+      </div>
+      <div class="remix-field">
+        <label>Prompt</label>
+        <input id="remix-prompt" type="text" autocomplete="off">
+      </div>
+      <div id="remix-status"></div>
+      <div class="remix-actions">
+        <button id="remix-cancel">Cancel</button>
+        <button id="remix-generate">Generate</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="app.js"></script>
 </body>
 </html>

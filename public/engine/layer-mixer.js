@@ -27,6 +27,11 @@ export class LayerMixer {
       params: {},
       code: codeString,
       prompt: prompt || '',
+      // Transform: position, scale
+      x: 0,
+      y: 0,
+      scale: 1,
+      visible: true,
     };
 
     // Set default params
@@ -55,13 +60,19 @@ export class LayerMixer {
     mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
 
     for (const layer of this.layers) {
+      if (!layer.visible) continue;
       layer.ctx.clearRect(0, 0, layer.canvas.width, layer.canvas.height);
       layer.runner.draw(layer.ctx, layer.canvas, audioData, layer.params, time);
 
       mainCtx.save();
       mainCtx.globalAlpha = layer.opacity;
       mainCtx.globalCompositeOperation = layer.blendMode;
-      mainCtx.drawImage(layer.canvas, 0, 0);
+      // Apply transform: translate + scale from center
+      const cw = layer.canvas.width * layer.scale;
+      const ch = layer.canvas.height * layer.scale;
+      const dx = layer.x + (layer.canvas.width - cw) / 2;
+      const dy = layer.y + (layer.canvas.height - ch) / 2;
+      mainCtx.drawImage(layer.canvas, dx, dy, cw, ch);
       mainCtx.restore();
     }
   }
